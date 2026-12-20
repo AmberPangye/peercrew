@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聚餐分账</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #f6f4f0;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: #666;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      outline: none;
+      background: #fafafa;
+    }
+    input:focus {
+      border-color: #2f6fed;
+      background: #fff;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 18px 16px;
+      border-radius: 12px;
+      background: #f3f6fc;
+      color: #1c3d7a;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>聚餐分账</h1>
+    <p class="subtitle">填总共多少钱、几个人，算一下每人付多少</p>
+    <div class="field">
+      <label for="total">总共多少钱（元）</label>
+      <input id="total" type="number" step="0.01" inputmode="decimal" placeholder="例如 100">
+    </div>
+    <div class="field">
+      <label for="people">几个人</label>
+      <input id="people" type="number" inputmode="numeric" placeholder="例如 3">
+    </div>
+    <div id="result" class="result">填好金额和人数后，这里显示每人多少</div>
+  </main>
+  <script>
+    const totalInput = document.getElementById("total");
+    const peopleInput = document.getElementById("people");
+    const resultEl = document.getElementById("result");
+
+    function calculate() {
+      if (totalInput.value === "" && peopleInput.value === "") {
+        resultEl.textContent = "填好金额和人数后，这里显示每人多少";
+        return;
+      }
+      const total = Number(totalInput.value);
+      const people = Number(peopleInput.value);
+      resultEl.textContent = "每人 " + (total / people) + " 元";
+    }
+
+    totalInput.addEventListener("input", calculate);
+    peopleInput.addEventListener("input", calculate);
+  </script>
+</body>
+</html>

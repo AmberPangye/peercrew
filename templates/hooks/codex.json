@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"$(git rev-parse --show-toplevel 2>/dev/null)\"; if [ -n \"$r\" ] && [ -f \"$r/scripts/progress.py\" ]; then python3 \"$r/scripts/progress.py\" hook session; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"$(git rev-parse --show-toplevel 2>/dev/null)\"; if [ -n \"$r\" ] && [ -f \"$r/scripts/guard.py\" ]; then python3 \"$r/scripts/guard.py\" session; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

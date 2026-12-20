@@ -1,0 +1,34 @@
+name: ai-crew 检查
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: 检查有没有跳过测试或放松检查
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "找不到基准提交 $BASE，无法检查。" >&2
+            exit 1
+          fi
+          if ! git cat-file -e "$BASE:scripts/crew-cli.py" 2>/dev/null; then
+            echo "基准分支还没有 scripts/crew-cli.py，跳过这次检查。"
+            exit 0
+          fi
+          TMP=$(mktemp -d)
+          trap 'rm -rf "$TMP"' EXIT
+          git archive "$BASE" -- scripts/ | tar -x -C "$TMP"
+          python3 -B "$TMP/scripts/crew-cli.py" check --base "$BASE"

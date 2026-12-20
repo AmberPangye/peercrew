@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"$CLAUDE_PROJECT_DIR\"; if [ -n \"$r\" ] && [ -f \"$r/scripts/progress.py\" ]; then python3 \"$r/scripts/progress.py\" hook session; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|NotebookEdit|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"$CLAUDE_PROJECT_DIR\"; [ -f \"$r/scripts/guard.py\" ] || r=\"$(git rev-parse --show-toplevel 2>/dev/null)\"; if [ -n \"$r\" ] && [ -f \"$r/scripts/guard.py\" ]; then python3 \"$r/scripts/guard.py\" session; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

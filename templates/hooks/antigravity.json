@@ -1,0 +1,32 @@
+{
+  "progress": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "r=\"..\"; [ -f \"$r/scripts/progress.py\" ] || r=\"$(git rev-parse --show-toplevel 2>/dev/null)\"; if [ -n \"$r\" ] && [ -f \"$r/scripts/progress.py\" ]; then python3 \"$r/scripts/progress.py\" hook antigravity; else echo '{}'; fi",
+        "timeout": 10
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "r=\"..\"; [ -f \"$r/scripts/progress.py\" ] || r=\"$(git rev-parse --show-toplevel 2>/dev/null)\"; if [ -n \"$r\" ] && [ -f \"$r/scripts/progress.py\" ]; then python3 \"$r/scripts/progress.py\" hook antigravity; else echo '{}'; fi",
+        "timeout": 10
+      }
+    ]
+  },
+  "guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"..\"; [ -f \"$r/scripts/guard.py\" ] || r=\"$(git rev-parse --show-toplevel 2>/dev/null)\"; if [ -n \"$r\" ] && [ -f \"$r/scripts/guard.py\" ]; then python3 \"$r/scripts/guard.py\" antigravity; else echo '{\"decision\": \"allow\"}'; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
